@@ -296,6 +296,319 @@ function openDetail(title,description,year,poster,back){
  showPage('detail');
 }
 
+
+ const names={
+  "Iron Man":"Iron Man 2008 poster.jpg",
+  "The Avengers":"The Avengers 2012 poster.jpg",
+  "Avengers: Infinity War":"Avengers Infinity War poster.jpg",
+  "Avengers: Endgame":"Avengers Endgame poster.jpg",
+  "Thor":"Thor 2011 poster.jpg",
+  "Black Panther":"Black Panther 2018 poster.jpg",
+  "Captain America: Civil War":"Captain America Civil War poster.jpg",
+  "Doctor Strange":"Doctor Strange 2016 poster.jpg",
+  "Spider-Man: No Way Home":"Spider-Man No Way Home poster.jpg"
+ };
+ if(names[title]){
+  return 'https://en.wikipedia.org/wiki/Special:FilePath/'+encodeURIComponent(names[title]);
+ }
+ return 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>MARVEL MCU DATABASE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09090d;color:#fff;font-family:Arial,sans-serif}
+header{padding:23px 12px;text-align:center;background:linear-gradient(130deg,#800000,#26090e,#09090d);border-bottom:2px solid #d6aa45}
+.logo{letter-spacing:5px;color:#e8bd4a;font-size:12px}
+header h1{font-size:clamp(32px,8vw,55px);margin:12px 0;text-shadow:0 0 18px #c00}
+header p{color:#ddd;font-size:13px}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;background:#11131a;padding:10px}
+button{cursor:pointer;border:1px solid #c49b40;background:linear-gradient(130deg,#a50000,#480000);color:white;border-radius:6px;padding:12px 15px;font-weight:bold}
+nav button{font-size:10px;padding:10px}
+.hero{min-height:390px;padding:60px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#64151e,#1b0c13 55%,#09090d)}
+.hero small{letter-spacing:4px;color:#e8bd4a}
+.hero h2{font-size:clamp(32px,8vw,53px);margin:18px 0}
+.hero h2 span{color:#e8bd4a}
+.hero p{max-width:550px;line-height:1.7;color:#ccc}
+section{padding:28px 17px;max-width:1100px;margin:auto}
+.title{border-left:4px solid #c62835;padding-left:12px;color:#e8bd4a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px}
+.card{background:#161720;border:1px solid #33343d;border-radius:9px;padding:17px;cursor:pointer;transition:.2s}
+.card:hover{border-color:#e8bd4a;transform:translateY(-3px)}
+.card h3{color:#e8bd4a;margin:8px 0}
+.card p{font-size:13px;color:#bbb;line-height:1.5}
+.poster-card{min-height:310px;background-color:#171720;background-size:cover;background-position:center;border:1px solid #8c702f;border-radius:12px;overflow:hidden;display:flex;align-items:end;transition:.25s}
+.poster-card:hover{transform:translateY(-4px);border-color:#e8bd4a}
+.poster-info{width:100%;padding:16px;background:linear-gradient(transparent,#09090df5 65%)}
+.poster-info h3{color:#e8bd4a;font-size:17px}
+.poster-info p{font-size:12px;color:#eee;line-height:1.5}
+.poster-info button{padding:9px;font-size:11px}
+.banner{margin:20px 17px;padding:32px 15px;text-align:center;border:1px solid #bd9238;border-radius:10px;background:linear-gradient(130deg,#510000,#151019)}
+.banner h2{color:#e8bd4a}
+.page{display:none}
+.page.active{display:block}
+.back{margin:15px}
+.search{width:100%;padding:14px;border-radius:7px;background:#171923;border:1px solid #555;color:white;margin:15px 0;font-size:15px}
+.detail{background:#161720;padding:22px;border-radius:10px;border:1px solid #bd9238;line-height:1.8}
+.detail h2,.detail h3{color:#e8bd4a}
+.detail p{color:#ddd}
+.detail-poster{width:100%;max-height:430px;object-fit:cover;border-radius:9px;margin-bottom:18px;border:1px solid #8c702f}
+.timeline-item{border-left:2px solid #b58a35;padding:5px 0 15px 17px;margin:12px 0}
+footer{text-align:center;padding:30px;background:#12131a;color:#888;font-size:12px}
+footer strong{color:#e8bd4a}
+.note{color:#999;font-size:12px;line-height:1.6}
+@media(max-width:400px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.poster-card{min-height:265px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">MARVEL UNIVERSE</div>
+<h1>MCU DATABASE</h1>
+<p>La enciclopedia del Universo Cinematográfico de Marvel</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">INICIO</button>
+<button onclick="showPage('movies')">PELÍCULAS</button>
+<button onclick="showPage('series')">SERIES</button>
+<button onclick="showPage('heroes')">PERSONAJES</button>
+<button onclick="showPage('timeline')">CRONOLOGÍA</button>
+<button onclick="showPage('kang')">MISTERIO KANG</button>
+</nav>
+
+<main id="home" class="page active">
+<div class="hero">
+<small>UN UNIVERSO. INFINITAS HISTORIAS.</small>
+<h2>WELCOME TO <span>THE MCU</span></h2>
+<p>Desde el nacimiento de Iron Man hasta Avengers: Doomsday. Explora las películas, series, personajes y conexiones del universo Marvel.</p>
+<button onclick="showPage('movies')">EXPLORAR EL MCU</button>
+</div>
+
+<section>
+<h2 class="title">CENTRO DE EXPLORACIÓN</h2>
+<div class="grid">
+<div class="card" onclick="showPage('movies')"><h3>🎬 Películas</h3><p>Historias, portadas y resúmenes.</p></div>
+<div class="card" onclick="showPage('series')"><h3>📺 Series</h3><p>Historias que expanden el universo.</p></div>
+<div class="card" onclick="showPage('heroes')"><h3>🦸 Personajes</h3><p>Héroes y villanos.</p></div>
+<div class="card" onclick="showPage('timeline')"><h3>⏳ Cronología</h3><p>Orden de estreno de las películas.</p></div>
+</div>
+</section>
+
+<div class="banner">
+<div class="year">PRÓXIMO GRAN EVENTO</div>
+<h2>AVENGERS: DOOMSDAY</h2>
+<p>El futuro del universo está en juego.</p>
+<button onclick="showPage('doomsday')">DESCUBRIR</button>
+</div>
+
+<section>
+<h2 class="title">ARCHIVO ESPECIAL</h2>
+<div class="card" onclick="showPage('kang')">
+<h3>🔒 EL MISTERIO DE KANG DYNASTY</h3>
+<p>¿Qué ocurrió con el proyecto original de Avengers: The Kang Dynasty?</p>
+<button>ABRIR ARCHIVO</button>
+</div>
+</section>
+</main>
+
+<main id="movies" class="page">
+<button class="back" onclick="showPage('home')">← VOLVER</button>
+<section>
+<h2 class="title">PELÍCULAS DEL MCU</h2>
+<p class="note">Selecciona una película para abrir su ficha completa.</p>
+<input class="search" placeholder="Buscar película..." oninput="renderMovies(this.value)">
+<div id="movieList" class="grid"></div>
+</section>
+</main>
+
+<main id="series" class="page">
+<button class="back" onclick="showPage('home')">← VOLVER</button>
+<section>
+<h2 class="title">SERIES DEL MCU</h2>
+<input class="search" placeholder="Buscar serie..." oninput="renderSeries(this.value)">
+<div id="seriesList" class="grid"></div>
+</section>
+</main>
+
+<main id="heroes" class="page">
+<button class="back" onclick="showPage('home')">← VOLVER</button>
+<section>
+<h2 class="title">PERSONAJES</h2>
+<input class="search" placeholder="Buscar personaje..." oninput="renderHeroes(this.value)">
+<div id="heroList" class="grid"></div>
+</section>
+</main>
+
+<main id="timeline" class="page">
+<button class="back" onclick="showPage('home')">← VOLVER</button>
+<section>
+<h2 class="title">CRONOLOGÍA DE ESTRENOS</h2>
+<div id="timelineList"></div>
+</section>
+</main>
+
+<main id="kang" class="page">
+<button class="back" onclick="showPage('home')">← VOLVER</button>
+<section>
+<div class="detail">
+<div class="year">ARCHIVO CLASIFICADO · MULTIVERSO</div>
+<h2>EL MISTERIO DE KANG DYNASTY</h2>
+<h3>El comienzo</h3>
+<p>Avengers: The Kang Dynasty fue anunciada como una de las grandes películas de la Saga del Multiverso. Kang estaba relacionado con los viajes temporales y las variantes de distintas realidades. Su historia había comenzado a desarrollarse especialmente en Loki y Ant-Man and the Wasp: Quantumania.</p>
+<h3>¿Quién era Kang?</h3>
+<p>Kang es un personaje vinculado con el futuro, la tecnología avanzada y las líneas temporales. Sus distintas variantes planteaban la posibilidad de que existieran múltiples versiones de una misma persona, con objetivos y personalidades diferentes.</p>
+<h3>El cambio inesperado</h3>
+<p>En 2024 Marvel anunció Avengers: Doomsday. El proyecto dejó atrás el título The Kang Dynasty y presentó a Victor von Doom como una figura central, interpretado por Robert Downey Jr.</p>
+<h3>Las preguntas sin respuesta</h3>
+<p>¿Qué habría pasado con las variantes de Kang? ¿Cómo habría terminado su historia? ¿Qué elementos de los planes originales podrían seguir conectados con el multiverso?</p>
+<h3>Lo confirmado</h3>
+<p>No se ha publicado una historia completa oficial de la versión original de The Kang Dynasty. Por eso, sus posibles acontecimientos deben tratarse como teorías, no como hechos confirmados.</p>
+<p class="note">ARCHIVO MCU DATABASE · INFORMACIÓN SUJETA A ACTUALIZACIONES.</p>
+</div>
+</section>
+</main>
+
+<main id="doomsday" class="page">
+<button class="back" onclick="showPage('home')">← VOLVER</button>
+<section>
+<div class="detail">
+<div class="year">AVENGERS · PRÓXIMO CAPÍTULO</div>
+<h2>AVENGERS: DOOMSDAY</h2>
+<h3>El regreso de los Vengadores</h3>
+<p>Avengers: Doomsday es una nueva película de los Vengadores dentro de la Saga del Multiverso. Su historia continúa expandiendo las conexiones entre diferentes mundos y personajes.</p>
+<h3>Doctor Doom</h3>
+<p>Victor von Doom, conocido como Doctor Doom, será interpretado por Robert Downey Jr. Su llegada abre una nueva etapa para el universo Marvel.</p>
+<h3>El futuro del MCU</h3>
+<p>Esta sección reunirá personajes confirmados, conexiones con otras películas y resúmenes cuando la historia esté disponible oficialmente.</p>
+<p><strong>Estreno anunciado:</strong> 18 de diciembre de 2026.</p>
+<p class="note">No se incluyen teorías como si fueran hechos confirmados.</p>
+</div>
+</section>
+</main>
+
+<main id="detail" class="page">
+<button class="back" id="detailBack" onclick="showPage('movies')">← VOLVER</button>
+<section id="detailContent"></section>
+</main>
+
+<footer>
+MARVEL MCU DATABASE<br><br>
+PROYECTO FAN NO OFICIAL<br>
+<strong>BY CRISTÓBAL</strong>
+</footer>
+
+<script>
+const movies=[
+["Iron Man",2008,"Tony Stark es un brillante empresario e inventor cuya vida cambia tras ser capturado durante una misión. Su experiencia le hace replantearse sus decisiones y construir una armadura tecnológica. Al convertirse en Iron Man, descubre que sus creaciones pueden tener consecuencias mucho mayores de lo que imaginaba. Esta película presenta el nacimiento del héroe y establece el punto de partida del MCU."],
+["The Incredible Hulk",2008,"Bruce Banner vive intentando controlar una transformación extraordinaria que aparece cuando pierde el control de sus emociones. Mientras busca una solución, debe enfrentarse a quienes desean utilizar su condición como arma. La historia introduce a Hulk como uno de los personajes más poderosos del universo."],
+["Iron Man 2",2010,"Tony Stark enfrenta las consecuencias de haber revelado públicamente que es Iron Man. Mientras aumenta la presión del gobierno y aparecen nuevos enemigos, descubre más sobre el pasado de su familia. La película expande el mundo tecnológico del MCU e introduce personajes importantes para futuras historias."],
+["Thor",2011,"Thor, heredero de Asgard, pierde temporalmente sus poderes y termina en la Tierra. Allí debe aprender que el liderazgo no depende solamente de la fuerza, sino también de la responsabilidad y el sacrificio. Mientras tanto, una disputa familiar amenaza el equilibrio de su reino."],
+["Captain America: The First Avenger",2011,"Steve Rogers es un joven que desea ayudar a su país durante la Segunda Guerra Mundial, pero su condición física le impide participar. Una oportunidad experimental cambia su vida y lo convierte en el Capitán América. Su historia introduce el Teseracto y elementos que tendrán consecuencias durante décadas."],
+["The Avengers",2012,"Una amenaza extraterrestre obliga a reunir a varios héroes que hasta entonces habían trabajado por separado. Iron Man, Capitán América, Thor, Hulk, Black Widow y Hawkeye deben aprender a colaborar a pesar de sus diferencias. La batalla de Nueva York cambia para siempre la relación de la humanidad con los seres de otros mundos."],
+["Iron Man 3",2013,"Después de los acontecimientos de Nueva York, Tony Stark intenta comprender su lugar en un mundo que ha cambiado. Una nueva amenaza pone a prueba sus habilidades, su inteligencia y su capacidad para seguir adelante incluso sin depender de su armadura."],
+["Thor: The Dark World",2013,"Una antigua fuerza amenaza los Nueve Reinos y obliga a Thor a buscar ayuda incluso entre quienes no son de confianza. La historia profundiza en la relación entre Thor, Loki y su familia, además de introducir otro elemento relacionado con las Gemas del Infinito."],
+["Captain America: The Winter Soldier",2014,"Steve Rogers intenta adaptarse a la vida moderna mientras trabaja con S.H.I.E.L.D. Una conspiración pone en duda la seguridad de la organización. La aparición de un misterioso adversario relacionado con su pasado transforma la misión en una investigación personal."],
+["Guardians of the Galaxy",2014,"Peter Quill termina involucrado en una aventura espacial después de obtener un objeto muy codiciado. En el camino se une a Gamora, Drax, Rocket y Groot. Aunque inicialmente no confían entre sí, el grupo descubre que puede convertirse en algo mucho más importante que una banda de fugitivos."],
+["Avengers: Age of Ultron",2015,"Los Vengadores intentan proteger el mundo mediante una tecnología que termina desarrollando sus propios objetivos. La aparición de Ultron provoca una crisis que obliga al equipo a reconsiderar sus decisiones. La película introduce nuevos personajes y prepara acontecimientos importantes para el futuro."],
+["Ant-Man",2015,"Scott Lang intenta reconstruir su vida y encontrar una oportunidad para estar cerca de su hija. Una propuesta inesperada lo lleva a descubrir una tecnología capaz de modificar el tamaño de los objetos y las personas. Así comienza su camino como Ant-Man."],
+["Captain America: Civil War",2016,"Un acontecimiento internacional genera un debate sobre quién debe supervisar las acciones de los Vengadores. Steve Rogers y Tony Stark terminan defendiendo posiciones opuestas. La división afecta a sus amistades y cambia el funcionamiento del equipo."],
+["Doctor Strange",2016,"Stephen Strange es un reconocido cirujano cuya vida cambia después de un accidente. Su búsqueda de una solución lo conduce hacia las artes místicas, donde descubre dimensiones y fuerzas que superan su comprensión. La película abre una nueva puerta hacia la magia dentro del MCU."],
+["Guardians of the Galaxy Vol. 2",2017,"Los Guardianes continúan sus aventuras mientras Peter Quill descubre información sorprendente sobre su origen. La película profundiza en las relaciones familiares y en la unión que mantiene al equipo junto a pesar de sus diferencias."],
+["Spider-Man: Homecoming",2017,"Peter Parker intenta equilibrar su vida escolar con su deseo de demostrar que puede ser un héroe. Después de colaborar con Tony Stark, debe aprender a tomar sus propias decisiones y asumir las consecuencias de sus actos."],
+["Thor: Ragnarok",2017,"Thor se encuentra lejos de Asgard y debe encontrar la manera de regresar antes de que su hogar enfrente una gran amenaza. En el camino se reúne con personajes inesperados y descubre que el futuro de su pueblo depende de decisiones difíciles."],
+["Black Panther",2018,"T'Challa regresa a Wakanda para asumir su responsabilidad como rey. Sin embargo, la aparición de un adversario relacionado con el pasado de su familia pone a prueba sus ideas sobre el poder, la tradición y el futuro de su nación."],
+["Avengers: Infinity War",2018,"Thanos busca reunir las Gemas del Infinito para llevar adelante su plan a escala universal. Los Vengadores y sus aliados intentan detenerlo mientras distintas historias y equipos se conectan en una carrera contra el tiempo."],
+["Ant-Man and the Wasp",2018,"Scott Lang intenta equilibrar su vida personal con una nueva misión junto a Hope van Dyne. Ambos exploran el Reino Cuántico y descubren posibilidades que tendrán una importancia enorme en acontecimientos posteriores."],
+["Captain Marvel",2019,"Carol Danvers descubre más sobre su identidad mientras queda atrapada en un conflicto entre civilizaciones extraterrestres. Su pasado y sus habilidades la llevan a comprender el alcance de sus poderes y su lugar en el universo."],
+["Avengers: Endgame",2019,"Después de una enorme pérdida, los héroes supervivientes intentan encontrar una manera de cambiar el destino del universo. La película reúne muchas historias anteriores y ofrece un cierre importante para varios personajes centrales del MCU."],
+["Spider-Man: Far From Home",2019,"Peter Parker intenta disfrutar de un viaje escolar mientras todavía procesa los acontecimientos de Endgame. La aparición de una nueva amenaza lo obliga a decidir qué clase de héroe quiere ser."],
+["Black Widow",2021,"Natasha Romanoff enfrenta asuntos pendientes de su pasado y vuelve a encontrarse con personas que marcaron su vida. La historia explora su familia y las decisiones que la llevaron a convertirse en una Vengadora."],
+["Shang-Chi and the Legend of the Ten Rings",2021,"Shang-Chi intenta vivir una vida tranquila lejos de su pasado, pero una serie de acontecimientos lo conecta nuevamente con la organización de su familia. Su aventura revela el legado de los Diez Anillos y amplía el mundo del MCU."],
+["Eternals",2021,"Un grupo de seres antiguos ha vivido en la Tierra durante miles de años. Cuando una amenaza los obliga a actuar, deben reconsiderar su misión y el vínculo que han desarrollado con la humanidad."],
+["Spider-Man: No Way Home",2021,"Peter Parker enfrenta las consecuencias de que el mundo conozca su identidad. Una decisión relacionada con la magia provoca acontecimientos inesperados y conecta su historia con otras realidades."],
+["Doctor Strange in the Multiverse of Madness",2022,"Doctor Strange se enfrenta a las consecuencias de los cambios en el multiverso. Durante su aventura descubre realidades alternativas y debe tomar decisiones que ponen a prueba sus responsabilidades."],
+["Thor: Love and Thunder",2022,"Thor emprende una nueva aventura mientras intenta descubrir qué significa su vida después de tantos cambios. Una amenaza relacionada con los dioses lo reúne con aliados de su pasado."],
+["Black Panther: Wakanda Forever",2022,"Wakanda afronta una etapa de pérdida y transformación. Sus habitantes deben encontrar una manera de proteger su nación mientras aparecen nuevas tensiones y relaciones con otros pueblos."],
+["Ant-Man and the Wasp: Quantumania",2023,"Scott Lang y su familia quedan envueltos en una aventura dentro del Reino Cuántico. Allí descubren un mundo lleno de posibilidades y se encuentran con una amenaza vinculada al multiverso."],
+["Guardians of the Galaxy Vol. 3",2023,"Los Guardianes se enfrentan a una misión profundamente personal cuando el pasado de uno de sus integrantes vuelve a aparecer. La película explora la amistad, la familia elegida y el futuro del equipo."],
+["The Marvels",2023,"Carol Danvers, Monica Rambeau y Kamala Khan descubren que sus poderes están conectados de una forma inesperada. Las tres deben aprender a trabajar juntas para enfrentar una nueva amenaza."],
+["Deadpool & Wolverine",2024,"Deadpool se encuentra involucrado en una aventura que conecta con distintas realidades. Para enfrentar los acontecimientos necesita la ayuda de Wolverine, dando lugar a una historia que juega con el multiverso."],
+["Captain America: Brave New World",2025,"Sam Wilson continúa su camino como Capitán América y se enfrenta a nuevos desafíos políticos y personales. Su responsabilidad como símbolo y protector se pone a prueba."],
+["Thunderbolts*",2025,"Un grupo de personajes con pasados complicados termina unido en una misión. La historia explora la confianza, la identidad y las posibilidades de formar un equipo inesperado."],
+["The Fantastic Four: First Steps",2025,"La Primera Familia de Marvel vive sus aventuras en una realidad alternativa con una estética retrofuturista. Su historia amplía el horizonte del multiverso y presenta una nueva versión de estos personajes."]
+];
+
+const series=[
+["WandaVision","Wanda y Vision parecen vivir una vida perfecta en una pequeña localidad, pero una realidad misteriosa esconde secretos. La historia explora el duelo, la magia y las consecuencias de los acontecimientos anteriores."],
+["The Falcon and the Winter Soldier","Sam Wilson y Bucky Barnes intentan encontrar su lugar en un mundo que cambió después de Endgame. Ambos enfrentan nuevas amenazas y reflexionan sobre el significado del legado del Capitán América."],
+["Loki","Después de escapar de los acontecimientos de Nueva York, Loki entra en contacto con una organización que vigila las líneas temporales. Su aventura abre preguntas sobre las variantes, el tiempo y el multiverso."],
+["What If...?","Esta serie animada presenta historias alternativas que muestran cómo cambiaría el universo si algunos acontecimientos hubieran ocurrido de otra manera."],
+["Hawkeye","Clint Barton intenta pasar las fiestas con su familia, pero una serie de problemas lo conecta con Kate Bishop y con asuntos pendientes de su pasado."],
+["Moon Knight","Steven Grant descubre que su vida está conectada con una identidad misteriosa y con una antigua deidad egipcia. La serie combina mitología, aventura y secretos."],
+["Ms. Marvel","Kamala Khan es una joven fanática de los superhéroes que descubre habilidades extraordinarias. Su historia explora su familia, su identidad y su conexión con el mundo heroico."],
+["She-Hulk: Attorney at Law","Jennifer Walters intenta equilibrar su carrera como abogada con una transformación que cambia su vida. La serie combina situaciones legales con el mundo de los superhéroes."],
+["Secret Invasion","Nick Fury investiga una infiltración Skrull que amenaza la seguridad de la Tierra. La historia gira alrededor de la confianza y de los secretos."],
+["Echo","Maya Lopez enfrenta las consecuencias de su pasado y regresa a sus raíces mientras intenta descubrir qué camino quiere seguir."],
+["Agatha All Along","Agatha Harkness emprende un recorrido mágico que la lleva a descubrir nuevas pruebas, alianzas y secretos."],
+["Daredevil: Born Again","Matt Murdock continúa enfrentando desafíos en Nueva York mientras intenta equilibrar su labor como abogado con su vida como vigilante."]
+];
+
+const heroes=[
+["Iron Man","Tony Stark","Genio, inventor y creador de armaduras tecnológicas."],
+["Captain America","Steve Rogers y Sam Wilson","Símbolo de liderazgo, valentía y responsabilidad."],
+["Thor","Thor Odinson","Dios del trueno y príncipe de Asgard."],
+["Hulk","Bruce Banner","Científico cuya transformación le concede fuerza extraordinaria."],
+["Spider-Man","Peter Parker","Héroe con agilidad, fuerza y sentido arácnido."],
+["Black Widow","Natasha Romanoff","Espía experta y antigua integrante de los Vengadores."],
+["Doctor Strange","Stephen Strange","Maestro de las artes místicas."],
+["Black Panther","T'Challa","Rey y protector de Wakanda."],
+["Captain Marvel","Carol Danvers","Heroína con extraordinarios poderes cósmicos."],
+["Scarlet Witch","Wanda Maximoff","Una de las figuras mágicas más poderosas del MCU."],
+["Loki","Loki Laufeyson","Dios de las travesuras y figura clave del multiverso."],
+["Ant-Man","Scott Lang","Héroe que utiliza la tecnología de partículas Pym."],
+["Star-Lord","Peter Quill","Líder de los Guardianes de la Galaxia."],
+["Shang-Chi","Shang-Chi","Experto en artes marciales y portador de los Diez Anillos."],
+["Sam Wilson","Sam Wilson","Héroe que asume el legado del Capitán América."],
+["Wong","Wong","Hechicero y aliado de Doctor Strange."]
+];
+
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function openDetail(title,description,year,poster,back){
+ document.getElementById('detailBack').onclick=()=>showPage(back||'movies');
+ const box=document.getElementById('detailContent');
+ box.innerHTML='';
+ const detail=document.createElement('div');
+ detail.className='detail';
+ if(poster){
+  const img=document.createElement('img');
+  img.className='detail-poster';
+  img.src=poster;
+  img.alt='Imagen de '+title;
+  img.onerror=()=>img.remove();
+  detail.appendChild(img);
+ }
+ const tag=document.createElement('div');
+ tag.className='year';
+ tag.textContent=year||'UNIVERSO MARVEL';
+ const heading=document.createElement('h2');
+ heading.textContent=title;
+ const paragraph=document.createElement('p');
+ paragraph.textContent=description;
+ detail.append(tag,heading,paragraph);
+ box.appendChild(detail);
+ showPage('detail');
+}
+
 function posterURL(title){
  const names={
   "Iron Man":"Iron Man 2008 poster.jpg",
@@ -402,7 +715,105 @@ function renderTimeline(){
 renderMovies();
 renderSeries();
 renderHeroes();
-renderTimeline();
+const posterCache = {};
+
+const posterPages = {
+  "Iron Man": "Iron Man (2008 film)",
+  "The Incredible Hulk": "The Incredible Hulk (film)",
+  "Thor": "Thor (film)",
+  "The Avengers": "The Avengers (2012 film)",
+  "Ant-Man": "Ant-Man (film)",
+  "Black Panther": "Black Panther (film)",
+  "Captain Marvel": "Captain Marvel (film)",
+  "Eternals": "Eternals (film)",
+  "The Marvels": "The Marvels (film)"
+};
+
+async function getPoster(title) {
+  if (posterCache[title] !== undefined) {
+    return posterCache[title];
+  }
+
+  const page = posterPages[title] || title;
+
+  posterCache[title] = (async () => {
+    try {
+      const url =
+        "https://en.wikipedia.org/api/rest_v1/page/summary/" +
+        encodeURIComponent(page.replace(/ /g, "_"));
+
+      const response = await fetch(url);
+      if (!response.ok) return "";
+
+      const data = await response.json();
+      const image = data.thumbnail || data.originalimage;
+
+      if (!image || !image.source) return "";
+
+      // Evita imágenes horizontales que no parecen carteles.
+      if (image.width && image.height &&
+          image.height < image.width * 1.1) {
+        return "";
+      }
+
+      return image.source;
+    } catch (error) {
+      return "";
+    }
+  })();
+
+  return posterCache[title];
+}
+
+function applyPoster(card, poster) {
+  if (!poster || !card.isConnected) return;
+
+  card.style.backgroundImage =
+    `linear-gradient(to top,#09090df5,transparent 85%),url("${poster}")`;
+}
+
+function renderMovies(filter = "") {
+  const list = document.getElementById("movieList");
+  list.innerHTML = "";
+
+  movies
+    .filter(m => m[0].toLowerCase().includes(filter.toLowerCase()))
+    .forEach(m => {
+      const card = document.createElement("article");
+      card.className = "poster-card";
+      card.style.backgroundImage =
+        "linear-gradient(135deg,#55101a,#171720)";
+
+      const info = document.createElement("div");
+      info.className = "poster-info";
+
+      const year = document.createElement("div");
+      year.className = "year";
+      year.textContent = m[1];
+
+      const title = document.createElement("h3");
+      title.textContent = m[0];
+
+      const desc = document.createElement("p");
+      desc.textContent = m[2].slice(0, 105) + "...";
+
+      const btn = document.createElement("button");
+      btn.textContent = "VER RESUMEN";
+
+      btn.onclick = async () => {
+        const poster = await getPoster(m[0]);
+        openDetail(m[0], m[2], m[1], poster, "movies");
+      };
+
+      info.append(year, title, desc, btn);
+      card.appendChild(info);
+      list.appendChild(card);
+
+      getPoster(m[0]).then(poster => {
+        applyPoster(card, poster);
+      });
+    });
+}
 </script>
 </body>
 </html>
